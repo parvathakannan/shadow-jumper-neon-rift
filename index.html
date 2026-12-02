@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW JUMPER – NEON RIFT</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Animated Ambient Background -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb--purple"></div>
+    <div class="bg-orb bg-orb--blue"></div>
+    <canvas id="menuBgCanvas"></canvas>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- ==================== MAIN MENU ==================== -->
+    <section id="screen-menu" class="screen screen--active" aria-label="Main Menu">
+      <div class="menu-card glass-panel">
+        <div class="brand-header">
+          <div class="logo-wrap">
+            <img src="assets/images/logo.svg" alt="Shadow Jumper Logo" class="brand-logo" />
+          </div>
+          <div class="brand-titles">
+            <span class="brand-badge">2D MIRROR PLATFORMER</span>
+            <h1 class="game-title">SHADOW JUMPER</h1>
+            <p class="game-subtitle">NEON RIFT</p>
+          </div>
+        </div>
+
+        <p class="menu-tagline">
+          Move through the rift. Command your electric-blue mirrored shadow to unlock the dimensional gate.
+        </p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary btn-lg" type="button">
+            <span class="btn-icon">&#9654;</span>
+            <span>Play Game</span>
+          </button>
+          <div class="menu-grid-btns">
+            <button id="btn-levels" class="btn btn-secondary" type="button">
+              <span class="btn-icon">&#9783;</span>
+              <span>Level Selection</span>
+            </button>
+            <button id="btn-howto" class="btn btn-secondary" type="button">
+              <span class="btn-icon">&#9432;</span>
+              <span>How to Play</span>
+            </button>
+            <button id="btn-settings" class="btn btn-secondary" type="button">
+              <span class="btn-icon">&#9881;</span>
+              <span>Settings</span>
+            </button>
+            <button id="btn-menu-sound" class="btn btn-secondary" type="button">
+              <span class="btn-icon" id="menu-sound-icon">&#128266;</span>
+              <span id="menu-sound-label">Sound: ON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-footer">
+          <div class="stat-pill">
+            <span class="stat-label">PROGRESS</span>
+            <span class="stat-value" id="menu-progress-text">1 / 6 Unlocked</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">TOTAL BEST</span>
+            <span class="stat-value" id="menu-total-score">0 PTS</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">CONTROLS</span>
+            <span class="stat-value">A/D · SPACE · R · ESC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="panel-wide glass-panel">
+        <div class="panel-header">
+          <div>
+            <span class="panel-eyebrow">DIMENSIONAL SECTORS</span>
+            <h2 class="panel-title">Select Level</h2>
+          </div>
+          <button id="btn-levels-back" class="btn btn-ghost" type="button">&#8592; Back to Menu</button>
+        </div>
+
+        <div id="levels-grid" class="levels-grid">
+          <!-- Populated dynamically by ui.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY ==================== -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="panel-wide glass-panel">
+        <div class="panel-header">
+          <div>
+            <span class="panel-eyebrow">RIFT TRAINING MANUAL</span>
+            <h2 class="panel-title">How to Play</h2>
+          </div>
+          <button id="btn-howto-back" class="btn btn-ghost" type="button">&#8592; Back to Menu</button>
+        </div>
+
+        <div class="howto-grid">
+          <div class="howto-card">
+            <div class="howto-badge purple">01 · CONTROLS</div>
+            <h3>Keyboard Navigation</h3>
+            <ul class="key-list">
+              <li><kbd>A</kbd> / <kbd>&#8592;</kbd> <span>Move Left</span></li>
+              <li><kbd>D</kbd> / <kbd>&#8594;</kbd> <span>Move Right</span></li>
+              <li><kbd>W</kbd> / <kbd>Space</kbd> / <kbd>&#8593;</kbd> <span>Jump</span></li>
+              <li><kbd>R</kbd> <span>Restart Current Level</span></li>
+              <li><kbd>ESC</kbd> <span>Pause / Resume Game</span></li>
+            </ul>
+          </div>
+
+          <div class="howto-card">
+            <div class="howto-badge blue">02 · MIRRORED SHADOW</div>
+            <h3>Opposite Motion Mechanic</h3>
+            <p>
+              Your <strong class="text-blue">Electric Blue Shadow</strong> mirrors your horizontal velocity in reverse:
+            </p>
+            <div class="mirror-demo">
+              <div class="demo-row">
+                <span class="tag-purple">Player Moves Right &#8594;</span>
+                <span class="tag-blue">&#8592; Shadow Moves Left</span>
+              </div>
+              <div class="demo-row">
+                <span class="tag-purple">&#8592; Player Moves Left</span>
+                <span class="tag-blue">Shadow Moves Right &#8594;</span>
+              </div>
+            </div>
+            <p class="muted-note">Jumping triggers both characters to leap simultaneously. Keep both safe from plasma spikes and the abyss!</p>
+          </div>
+
+          <div class="howto-card">
+            <div class="howto-badge pink">03 · WINNING STRATEGY</div>
+            <h3>Switches &amp; Exit Portals</h3>
+            <ol class="step-list">
+              <li>Guide your <strong class="text-blue">Mirrored Shadow</strong> onto every <strong class="text-pink">Pink Rift Switch</strong>.</li>
+              <li>Once all switches activate, the <strong class="text-cyan">Exit Portal</strong> unlocks.</li>
+              <li>Navigate the <strong class="text-purple">Player</strong> into the open Exit Portal to clear the sector.</li>
+            </ol>
+          </div>
+
+          <div class="howto-card">
+            <div class="howto-badge warn">04 · HAZARDS &amp; SCORING</div>
+            <h3>Obstacles &amp; Bonuses</h3>
+            <p>
+              Watch for <strong>Plasma Spikes</strong>, <strong>Moving Platforms</strong>, and <strong>Timed Rift Collapses</strong> in advanced levels.
+            </p>
+            <p class="muted-note">
+              Finish quickly for higher time bonuses. Your unlocked sectors and best scores are automatically saved locally.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="panel-medium glass-panel">
+        <div class="panel-header">
+          <div>
+            <span class="panel-eyebrow">SYSTEM CONFIGURATION</span>
+            <h2 class="panel-title">Settings</h2>
+          </div>
+          <button id="btn-settings-back" class="btn btn-ghost" type="button">&#8592; Back to Menu</button>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Background Music</h3>
+              <p>Ambient synthwave soundtrack during menu and gameplay.</p>
+            </div>
+            <button id="toggle-music" class="toggle-btn" type="button" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Sound Effects</h3>
+              <p>Jump, switch activation, portal unlock, alerts, and UI clicks.</p>
+            </div>
+            <button id="toggle-sfx" class="toggle-btn" type="button" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Screen Shake</h3>
+              <p>Subtle impact camera shake on switch activation and hazards.</p>
+            </div>
+            <button id="toggle-shake" class="toggle-btn" type="button" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row setting-row--danger">
+            <div class="setting-info">
+              <h3>Reset Saved Progress</h3>
+              <p>Clear unlocked levels and best scores stored in this browser.</p>
+            </div>
+            <button id="btn-reset-progress" class="btn btn-danger" type="button">Reset Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen screen--game" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-bar glass-panel">
+        <div class="hud-group hud-left">
+          <span class="hud-level-badge" id="hud-level-badge">LVL 1 / 6</span>
+          <div class="hud-level-meta">
+            <span class="hud-level-name" id="hud-level-name">Neon Awakening</span>
+            <span class="hud-hint" id="hud-hint">Move Right to guide Shadow Left onto the Pink Switch</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-status-pill" id="hud-switch-pill">
+            <span class="status-dot dot-pink"></span>
+            <span id="hud-switch-text">SWITCH: 0 / 1</span>
+          </div>
+          <div class="hud-status-pill" id="hud-portal-pill">
+            <span class="status-dot dot-locked"></span>
+            <span id="hud-portal-text">PORTAL LOCKED</span>
+          </div>
+          <div class="hud-progress-track" title="Level Objective Progress">
+            <div class="hud-progress-fill" id="hud-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="hud-metric">
+            <span class="metric-label">SCORE</span>
+            <span class="metric-value" id="hud-score">0</span>
+          </div>
+          <div class="hud-metric" id="hud-timer-box">
+            <span class="metric-label" id="hud-timer-label">TIME</span>
+            <span class="metric-value" id="hud-timer">00:00</span>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-hud-music" class="icon-btn" type="button" title="Toggle Music">&#9835;</button>
+            <button id="btn-hud-sfx" class="icon-btn" type="button" title="Toggle Sound Effects">&#128266;</button>
+            <button id="btn-hud-restart" class="icon-btn" type="button" title="Restart Level (R)">&#8635;</button>
+            <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause (ESC)">&#10074;&#10074;</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Game Canvas Stage -->
+      <div class="canvas-stage">
+        <canvas id="gameCanvas" width="1200" height="675"></canvas>
+
+        <!-- PAUSE OVERLAY -->
+        <div id="overlay-pause" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="overlay-card glass-panel">
+            <span class="panel-eyebrow">SYSTEM PAUSED</span>
+            <h2 id="pause-title" class="overlay-title">Rift Suspended</h2>
+            <p class="overlay-desc">Take a breather or adjust your audio before diving back in.</p>
+            <div class="overlay-quick-toggles">
+              <button id="btn-pause-music" class="btn btn-secondary btn-sm" type="button">Music: ON</button>
+              <button id="btn-pause-sfx" class="btn btn-secondary btn-sm" type="button">SFX: ON</button>
+            </div>
+            <div class="overlay-actions">
+              <button id="btn-resume" class="btn btn-primary" type="button">Resume Game</button>
+              <button id="btn-pause-restart" class="btn btn-secondary" type="button">Restart Level</button>
+              <button id="btn-pause-menu" class="btn btn-ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME OVER OVERLAY -->
+        <div id="overlay-gameover" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+          <div class="overlay-card glass-panel overlay-card--danger">
+            <span class="panel-eyebrow text-pink">CONNECTION SEVERED</span>
+            <h2 id="gameover-title" class="overlay-title">Game Over</h2>
+            <p id="gameover-reason" class="overlay-desc">You fell into the Neon Rift.</p>
+            <div class="overlay-actions">
+              <button id="btn-gameover-retry" class="btn btn-primary" type="button">Retry Level (R)</button>
+              <button id="btn-gameover-menu" class="btn btn-ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL COMPLETED OVERLAY -->
+        <div id="overlay-complete" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+          <div class="overlay-card glass-panel overlay-card--success">
+            <span class="panel-eyebrow text-blue">SECTOR CLEARED</span>
+            <h2 id="complete-title" class="overlay-title">Level Completed!</h2>
+            <p id="complete-subtitle" class="overlay-desc">Portal synchronized. Next rift sector unlocked.</p>
+
+            <div class="score-breakdown">
+              <div class="breakdown-row">
+                <span>Clear Time</span>
+                <strong id="complete-time">00.0s</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Base + Time Bonus</span>
+                <strong id="complete-score">1000 PTS</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Sector Best</span>
+                <strong id="complete-best" class="text-blue">1000 PTS</strong>
+              </div>
+            </div>
+
+            <div class="overlay-actions">
+              <button id="btn-next-level" class="btn btn-primary" type="button">Next Level &#8594;</button>
+              <button id="btn-complete-replay" class="btn btn-secondary" type="button">Replay Level</button>
+              <button id="btn-complete-menu" class="btn btn-ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VICTORY OVERLAY (ALL LEVELS CLEARED) -->
+        <div id="overlay-victory" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+          <div class="overlay-card glass-panel overlay-card--victory">
+            <span class="panel-eyebrow text-cyan">ALL 6 SECTORS SYNCHRONIZED</span>
+            <h2 id="victory-title" class="overlay-title">CONGRATULATIONS! YOU COMPLETED SHADOW JUMPER – NEON RIFT!</h2>
+            <p class="overlay-desc">
+              You mastered the Mirrored Shadow and stabilized every dimensional portal across all 6 sectors.
+            </p>
+
+            <div class="score-breakdown">
+              <div class="breakdown-row">
+                <span>Completion Time</span>
+                <strong id="victory-time">0.0s</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Final Score</span>
+                <strong id="victory-last-score">0 PTS</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Total Campaign Best</span>
+                <strong id="victory-total-score" class="text-cyan">0 PTS</strong>
+              </div>
+            </div>
+
+            <div class="overlay-actions">
+              <button id="btn-victory-replay" class="btn btn-primary" type="button">Play Again</button>
+              <button id="btn-victory-levels" class="btn btn-secondary" type="button">Level Select</button>
+              <button id="btn-victory-menu" class="btn btn-ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts in dependency order -->
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/shadow.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
